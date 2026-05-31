@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henna by Goral</title>
+  <meta name="description" content="Elegant henna and mehndi services by Goral for weddings, festivals, and special occasions." />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --card: #f8f4ec;
+      --primary: #8b5e3c;
+      --secondary: #5c3a21;
+      --accent: #c7a17a;
+      --text: #4b3425;
+      --line: rgba(139, 94, 60, 0.2);
+      --shadow: 0 10px 30px rgba(92, 58, 33, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(199,161,122,0.12), transparent 35%),
+                  radial-gradient(circle at bottom left, rgba(139,94,60,0.08), transparent 40%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .floral {
+      position: fixed;
+      right: 20px;
+      top: 120px;
+      width: 180px;
+      height: 420px;
+      opacity: 0.12;
+      border-right: 2px solid var(--primary);
+      border-top: 2px solid transparent;
+      z-index: -1;
+    }
+
+    .floral::before,
+    .floral::after {
+      content: "❀";
+      position: absolute;
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .floral::before { top: 60px; right: -12px; }
+    .floral::after { bottom: 80px; right: -12px; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 5%;
+      background: rgba(243, 239, 230, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--secondary);
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: var(--primary);
+      font-size: 2.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--primary);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 8% 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1.1;
+      color: var(--secondary);
+    }
+
+    .hero-text p {
+      margin: 25px 0;
+      max-width: 580px;
+      font-size: 1.05rem;
+    }
+
+    .vertical-tag {
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--primary);
+      font-size: 0.9rem;
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .image-card {
+      background: var(--card);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      align-items: center;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 4rem);
+      margin-bottom: 20px;
+      color: var(--secondary);
+    }
+
+    .subtitle {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 0.8rem;
+    }
+
+    .services-grid,
+    .pricing-grid,
+    .gallery-grid,
+    .testimonial-grid {
+      display: grid;
+      gap: 25px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .pricing-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .testimonial-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .card {
+      background: rgba(255,255,255,0.45);
+      border: 1px solid var(--line);
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: var(--secondary);
+    }
+
+    .price {
+      font-size: 2rem;
+      color: var(--primary);
+      margin: 15px 0;
+      font-family: 'Cinzel', serif;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery img{
+      /* width: 100%;*/
+      /* height: auto;  */
+      display: block;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 60px;
+      background: linear-gradient(135deg, rgba(139,94,60,0.08), rgba(199,161,122,0.12));
+      border-radius: 32px;
+      border: 1px solid var(--line);
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: var(--primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--secondary);
+    }
+
+    @media (max-width: 992px) {
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hamburger {
+        display: block;
+        position: absolute;
+        right: 10px;
+      }
+
+      .vertical-tag,
+      .floral {
+        display: none;
+      }
+
+      .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: rgba(243, 239, 230, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    display: none; /* hidden by default */
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+      nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floral"></div>
+
+  <nav>
+    <div class="logo">Henna by <span>Goral</span></div>
+  
+    <!-- Hamburger Button -->
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
+    </div>
+  
+    <div class="nav-links" id="navLinks">
+      <a href="#about" onclick="closeMenu()">Home</a>
+      <!-- <a href="#about" onclick="closeMenu()">About</a> -->
+      <a href="#pricing" onclick="closeMenu()">Services</a>
+      <a href="#booking-process" onclick="closeMenu()">Booking</a>
+      <a href="#policies" onclick="closeMenu()">Policies</a>
+      <a href="#gallery" onclick="closeMenu()">Gallery</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <!-- <section id="home">
+    <div class="container hero">
+      <div class="hero-text">
+      </div>
+      <div class="image-card">
+        <img src="./Media/1.jpeg" alt="Henna by Goral">
+      </div>
+    </div>
+    <div class="vertical-tag">Services & Price Guide</div>
+  </section> -->
+
+  <section id="about">
+    <div class="container two-col">
+      <div>
+        <!-- <div class="subtitle">About the Artist</div> -->
+        <h2 class="section-title">About Me</h2>
+        <p>With over seven years of experience in the art of henna, I bring a refined blend of tradition, precision, and modern elegance to every design. Having built my artistry over four years in New Jersey, USA, I am now based in Ajax, Ontario, offering bespoke henna experiences for brides and special occasions.
+
+          <br><br>My signature style lies in intricate Indian figure-element henna and finely detailed architectural patterns, thoughtfully balanced with soft. minimalistic designs that highlight delicate precision.
+          
+          <br><br>Known for exceptional attention to detail and commitment to perfection, I approach every design with patience and artistry. While my process is intentionally meticulous, the results are deeply intricate, graceful, and long-lasting stain--crafted to leave a lasting impression.</p><br>
+
+          - Goral
+        <!-- <p>Henna by Goral delivers premium mehndi artistry for weddings, baby showers, Karva Chauth, Eid, Diwali, and private celebrations. Every design is personalized to complement your event, attire, and vision.</p>
+        <p>Using rich natural henna and refined detailing, each artwork reflects grace, tradition, and memorable luxury.</p> -->
+      </div>
+      <div class="image-card">
+        <img src="./Media/2.jpeg" alt="Mehndi Art">
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <!-- <div class="subtitle">Luxury Bridal</div> -->
+      <h2 class="section-title" style="text-align:center; margin-bottom: 60px;">Luxurious Bridal Package</h2>
+      <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+        <div class="card">
+          <h3>1. Rajkumari Package</h3>
+          <p><em>Simplicity with a touch of tradition.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>Front & Back hands up to wrist</li>
+            <li>Feet will not be included</li>
+            <li>Minimal customization</li>
+          </ul>
+          <p><strong>Application Time:</strong> 2 to 2.5 hours</p>
+          <div class="price">$150+</div>
+        </div>
+
+        <div class="card">
+          <h3>2. Rani Package</h3>
+          <p><em>Graceful designs with refined detailing.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>Front & Back hands up to 2” above wrist</li>
+            <li>Mandala pattern on centre of feet</li>
+            <li>Personalized elements (initials, motifs)</li>
+          </ul>
+          <p><strong>Application Time:</strong> 3 to 4 hours</p>
+          <div class="price">$250+</div>
+        </div>
+
+        <div class="card">
+          <h3>3. Maharani Package</h3>
+          <p><em>Royal elegance with intricate artistry.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>Front & Back hands up to mid arm</li>
+            <li>Intricate feet design up to ankle</li>
+            <li>Indian figure elements & storytelling</li>
+          </ul>
+          <p><strong>Application Time:</strong> 4.5 to 6 hours</p>
+          <div class="price">$350+</div>
+        </div>
+
+        <div class="card">
+          <h3>4. Noor-E-Mahal Package</h3>
+          <p><em>Fully immersive opulent bridal luxury.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>Front & Back hands up to elbow</li>
+            <li>Detailed feet design up to 2” above ankle</li>
+            <li>⁠Fully customized, one-of-a-kind design with advanced figures & architectural theme Application</li>
+          </ul>
+          <p><strong>Application Time:</strong> 7 to 9+ hours</p>
+          <div class="price">$550+</div>
+        </div>
+
+        <div class="card">
+          <!-- <h3>4. Noor-E-Mahal Package</h3> -->
+          <div class="container">
+            <div class="gallery-grid">
+              <img src="./Media/4.jpeg" alt="Mehndi Photo 1">
+            </div>          
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="guest">
+    <div class="container">
+      <!-- <div class="subtitle">Luxury Bridal</div> -->
+      <h2 class="section-title" style="text-align:center; margin-bottom: 60px;">Tradition for Guests</h2>
+      <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+        <div class="card">
+          <h3>1. SHAGUN PACKAGE</h3>
+          <p><em>Quick & Minimal Designs.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>⁠Ideal for large gatherings</li>
+            <li>⁠Full fingertips NOT included</li>
+            <!-- <li>Minimal customization</li> -->
+          </ul>
+          <div class="container">
+            <div class="gallery">
+              <img src="./Media/5_1.jpeg" width="200" height="280" alt="Mehndi Photo 1">
+            </div>          
+          </div>
+          <p><strong>Application Time:</strong> 5 min per hand (one side)</p>
+          <!-- <div class="price">$150+</div> -->
+        </div>
+
+        <div class="card">
+          <h3>2. MEHFIL PACKAGE</h3>
+          <p><em>Balanced Designs with Refined Detailing. </em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>⁠Suitable for medium-detail preference</li>
+            <li>Full fingertips NOT included</li>
+            <!-- <li>Personalized elements (initials, motifs)</li> -->
+          </ul>
+          <div class="container">
+            <div class="gallery">
+              <img src="./Media/5_2.jpeg" width="200" height="280" alt="Mehndi Photo 1">
+            </div>          
+          </div>
+          <p><strong>Application Time:</strong> 8 to 10 min per hand (one side)</p>
+          <!-- <div class="price">$250+</div> -->
+        </div>
+
+        <div class="card">
+          <h3>3. UTSAV PACKAGE</h3>
+          <p><em>Full Detailed Designs for a Richer Look.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>Full hand designs with intricate detailing</li>
+            <li>⁠Fingertips included</li>
+            <!-- <li>Indian figure elements & storytelling</li> -->
+          </ul>
+          <div class="container">
+            <div class="gallery">
+              <img src="./Media/5_3.jpeg" width="200" height="280" alt="Mehndi Photo 1">
+            </div>          
+          </div>
+          <p><strong>Application Time:</strong> 15 to 20 min per hand (one side)</p>
+          <!-- <div class="price">$350+</div> -->
+        </div>
+
+        <div class="card">
+          <h3>BOOKING & TRAVEL</h3>
+          <p><em>$ 65 per hour</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>⁠Travel charges shall apply based on location</li>
+            <li>Continues henna application for guests</li>
+            <li>⁠Ideal for mehndi nights, parties & celebrations</li>
+
+            <!-- <li>Indian figure elements & storytelling</li> -->
+          </ul>
+          <!-- <p><strong>Application Time:</strong> 15 to 20 min per hand (one side)</p> -->
+        </div>
+
+        <!-- <div class="card">
+          <h3>4. Noor-E-Mahal Package</h3>
+          <p><em>Fully immersive opulent bridal luxury.</em></p>
+          <ul style="padding-left: 20px; margin: 15px 0; line-height: 1.9;">
+            <li>Front & Back hands up to elbow</li>
+            <li>Detailed feet design up to 2” above ankle</li>
+            <li>⁠Fully customized, one-of-a-kind design with advanced figures & architectural theme Application</li>
+          </ul>
+          <p><strong>Application Time:</strong> 7 to 9+ hours</p>
+          <div class="price">$550+</div>
+        </div> -->
+      </div>
+      <p style="margin-top: 40px; text-align: center; line-height: 1.8;">
+        Design flow is adjusted during the events to accommodate maximum guests while maintaining the quality.
+      </p>
+  
+    </div>
+  </section>
+
+<section id="booking-process">
+  <div class="container">
+    <!-- <div class="subtitle">Booking Process</div> -->
+    <h2 class="section-title" style="text-align:center; margin-bottom: 60px;">
+      Simple Steps to Secure Your Date
+    </h2>
+
+    <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+
+      <div class="card">
+        <h3>1. Inquiry</h3>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li>Reach out to email / instagram with following details:</li>
+          <li>Event date & time</li>
+          <li>Exact location (zip code preferably)</li>
+          <li>Type of service (bridal or guests)</li><br>
+          <a href="#contact" class="btn">Inquire Now</a>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. Consultation (Free)</h3>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li>We'll discuss your preferences, design style, and package selection</li>
+          <li>Create a personalized henna experience tailored for you</li><br>
+          <a href="#contact" class="btn">Consult Now</a>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. Secure Your Date</h3>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li>Your date will be reserved only after the deposit is received</li>
+          <li>Booking confirmation is sent once payment is completed</li><br>
+          <a href="#contact" class="btn">Book Now</a>
+          
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4. Final Confirmation</h3>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li>All details including time, location, and design preferences will be reconfirmed</li>
+          <li>This is done prior to your event for smooth execution</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5. Your Henna Experience</h3>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li>Enjoy a relaxed, detailed henna session crafted with care and precision</li>
+          <li>We ensure a comfortable and professional experience</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p style="margin-top: 40px; text-align: center; line-height: 1.8;">
+      To check availability and receive a quote, please include your event details when reaching out.
+    </p>
+
+  </div>
+</section>
+
+
+  
+  <section id="policies">
+    <div class="container">
+      <!-- <div class="subtitle">Policies</div> -->
+      <h2 class="section-title" style="text-align:center; margin-bottom: 60px;">Terms & Client Guidelines</h2>
+      <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+        <div class="card">
+          <h3>1. Booking & Deposit</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>A non-refundable deposit is required to secure your booking</li>
+            <li>Dates are confirmed only after deposit is received</li>
+            <li>Remaining balance must be paid on or before appointment day</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. Rescheduling</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Requests must be made at least 48 hours in advance</li>
+            <li>New dates are subject to availability</li>
+            <li>Deposits are non-transferable for last-minute changes</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. Cancellations</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Deposits are strictly non-refundable for cancellations made within 30 days</li>
+            <li>Cancellations within 14 days may be subject to full charge</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4. Travel</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Travel fees shall apply based on location</li>
+            <li>Parking arrangements must be provided by the client</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>5. Event Bookings (Guest Henna)</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Minimum booking duration may apply for long distant locations</li>
+            <li>Design flow will be adjusted to accommodate all guests</li>
+            <li>Guests must be ready during scheduled time</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>6. Preparations</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Hands/skin must be clean and free from oils, lotions, or water</li>
+            <li>Do not apply any kind of oil before or after henna application</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>7. Aftercare Responsibility</h3>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Proper aftercare is essential for dark stain results</li>
+            <li>Follow my henna aftercare guide for the best results</li>
+  </section>
+
+  <!-- <section id="reviews">
+    <div class="container">
+      <div class="subtitle">Client Love</div>
+      <h2 class="section-title">Testimonials</h2>
+      <div class="testimonial-grid">
+        <div class="card"><p>“Absolutely stunning bridal mehndi! Every guest loved the intricate details.”</p><h3>- Priya S.</h3></div>
+        <div class="card"><p>“Professional, creative, and elegant designs every time.”</p><h3>- Neha P.</h3></div>
+        <div class="card"><p>“Best henna artist for festive and wedding events!”</p><h3>- Riya M.</h3></div>
+      </div>
+    </div>
+  </section> -->
+
+  <section id="gallery">
+    <div class="container">
+      <div class="subtitle">Portfolio</div>
+      <h2 class="section-title">Gallery Showcase</h2>
+      <div class="gallery-grid">
+        <img src="./Media/Portfolio/1.jpeg" alt="Mehndi Photo 1">
+        <img src="./Media/Portfolio/2.jpeg" alt="Mehndi Photo 2">
+        <img src="./Media/Portfolio/3.jpeg" alt="Mehndi Photo 3">
+        <img src="./Media/Portfolio/4.jpeg" alt="Mehndi Photo 4">
+        <img src="./Media/Portfolio/5.jpeg" alt="Mehndi Photo 5">
+        <img src="./Media/Portfolio/6.jpeg" alt="Mehndi Photo 6">
+        <img src="./Media/Portfolio/7.jpeg" alt="Mehndi Photo 7">
+        <img src="./Media/Portfolio/8.jpeg" alt="Mehndi Photo 8">
+        <img src="./Media/Portfolio/9.jpeg" alt="Mehndi Photo 9">
+        <img src="./Media/Portfolio/10.jpeg" alt="Mehndi Photo 10">
+        <img src="./Media/Portfolio/11.jpeg" alt="Mehndi Photo 11">
+        <img src="./Media/Portfolio/12.jpeg" alt="Mehndi Photo 12">
+        <img src="./Media/Portfolio/13.jpeg" alt="Mehndi Photo 13">
+        <img src="./Media/Portfolio/14.jpeg" alt="Mehndi Photo 14">
+        <img src="./Media/Portfolio/15.jpeg" alt="Mehndi Photo 15">
+        <img src="./Media/Portfolio/16.jpeg" alt="Mehndi Photo 16">
+        <img src="./Media/Portfolio/17.jpeg" alt="Mehndi Photo 17">
+        <img src="./Media/Portfolio/18.jpeg" alt="Mehndi Photo 18">
+        <img src="./Media/Portfolio/19.jpeg" alt="Mehndi Photo 19">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="subtitle">Book Your Appointment</div>
+        <h2 class="section-title">Let's Create Beautiful Memories</h2>
+        <p>Available for bridal bookings, events, and private appointments.</p><br><br>
+        <a href="https://www.instagram.com/henna.by.goral" class="btn">Instagram</a>
+        <!-- <p><strong>Instagram:</strong> @henna.by.goral | <strong>Email:</strong> hennabygoral@gmail.com</p> -->
+        <br><br>
+        <a href="mailto:hennabygoral@gmail.com" class="btn">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Henna by Goral © 2026 | Elegant Mehndi Artistry
+  </footer>
+</body>
+<script>
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+
+  function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+  }
+</script>
+</html>
+
+
+
